@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TioKuis – Latihan PSAS Kimia XI</title>
+<style>
+:root{--bg1:#7cc4ff;--bg2:#c9a7ff;--bg3:#ffb8d2;--glass:rgba(255,255,255,.52);--glass2:rgba(255,255,255,.7);--edge:rgba(255,255,255,.75);--tx:#14213d;--tx2:#4a5878;--ac:#0a84ff;--ok:#30c76a;--no:#ff5a5f;--sh:0 10px 40px rgba(40,60,120,.18);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#12306b;--bg2:#3b1d6e;--bg3:#5a1f48;--glass:rgba(30,34,52,.5);--glass2:rgba(60,66,96,.55);--edge:rgba(255,255,255,.16);--tx:#f2f5ff;--tx2:#aab4d4;--ac:#4aa3ff;--sh:0 10px 40px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#12306b;--bg2:#3b1d6e;--bg3:#5a1f48;--glass:rgba(30,34,52,.5);--glass2:rgba(60,66,96,.55);--edge:rgba(255,255,255,.16);--tx:#f2f5ff;--tx2:#aab4d4;--ac:#4aa3ff;--sh:0 10px 40px rgba(0,0,0,.4);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tx);background:linear-gradient(135deg,var(--bg1),var(--bg2) 55%,var(--bg3));background-attachment:fixed;display:flex;justify-content:center}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(60px);z-index:0;opacity:.7}
+body::before{width:46vmax;height:46vmax;background:#5ee0c9;top:-14vmax;left:-12vmax;opacity:.45}
+body::after{width:40vmax;height:40vmax;background:#ffd36e;bottom:-14vmax;right:-10vmax;opacity:.4}
+#app{position:relative;z-index:1;width:100%;max-width:640px;padding:20px 16px 40px}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--edge);border-radius:28px;box-shadow:var(--sh)}
+.brand{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 14px;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.brand small{font-weight:500;font-size:13px;color:var(--tx2)}
+.card{padding:22px;margin-bottom:14px}
+.tio{display:flex;gap:12px;align-items:flex-end;margin-bottom:14px}
+.tio svg{width:84px;height:84px;flex:none;filter:drop-shadow(0 8px 14px rgba(10,60,160,.25))}
+.bubble{background:var(--glass2);border:1px solid var(--edge);border-radius:22px 22px 22px 6px;padding:12px 15px;font-size:15px;line-height:1.45}
+.eye{transform-origin:center;transform-box:fill-box;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+h1{font-size:30px;line-height:1.15;margin:4px 0 8px;letter-spacing:-.03em}
+h2{font-size:19px;line-height:1.4;margin:0 0 16px;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 14px;color:var(--tx2);line-height:1.5}
+input,textarea{width:100%;font:inherit;font-size:17px;color:var(--tx);background:var(--glass2);border:1px solid var(--edge);border-radius:16px;padding:14px 16px;outline:none}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:2px}
+textarea{min-height:110px;resize:vertical}
+.btn{font:inherit;font-weight:600;font-size:17px;border:0;border-radius:16px;padding:15px 20px;width:100%;margin-top:12px;background:var(--ac);color:#fff;cursor:pointer;box-shadow:0 6px 18px color-mix(in srgb,var(--ac) 45%,transparent);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--glass2);color:var(--tx);box-shadow:none;border:1px solid var(--edge)}
+.btn[disabled]{opacity:.45}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;font-size:16px;color:var(--tx);background:var(--glass2);border:1px solid var(--edge);border-radius:16px;padding:13px 14px;margin-bottom:10px;cursor:pointer;transition:transform .15s,background .2s}
+.opt:active{transform:scale(.98)}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--glass);font-size:14px}
+.opt.ok{background:color-mix(in srgb,var(--ok) 35%,var(--glass2));border-color:var(--ok)}
+.opt.no{background:color-mix(in srgb,var(--no) 32%,var(--glass2));border-color:var(--no)}
+.bar{height:8px;border-radius:8px;background:var(--glass2);overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#5ee0c9,var(--ac));border-radius:8px;transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--tx2);margin-bottom:14px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;background:var(--glass2);border:1px solid var(--edge);margin-bottom:10px;color:var(--tx2)}
+.ans{margin-top:12px;padding:14px;border-radius:16px;background:var(--glass2);border:1px solid var(--edge);font-size:15px;line-height:1.5;white-space:pre-line}
+.score{font-size:64px;font-weight:800;letter-spacing:-.04em;text-align:center;margin:4px 0}
+.center{text-align:center}
+@media (prefers-reduced-motion:reduce){.eye{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="brand"><span>tiokuis.com</span><small>PSAS Kimia XI 2026</small></div>
+  <div id="view"></div>
+</div>
+<script>
+const PG=[
+["Jumlah partikel dalam 1 mol zat adalah …",["6,02 × 10²³","6,02 × 10²²","3,01 × 10²³","22,4"],0,"Satu mol zat mengandung 6,02 × 10²³ partikel (bilangan Avogadro)."],
+["Jumlah mol dari 36 gram H₂O (Mr = 18) adalah …",["0,5 mol","1 mol","2 mol","18 mol"],2,"n = massa ÷ Mr = 36 ÷ 18 = 2 mol."],
+["Massa 0,5 mol NaOH (Mr = 40) adalah …",["10 gram","20 gram","40 gram","80 gram"],1,"massa = n × Mr = 0,5 × 40 = 20 gram."],
+["Volume 2 mol gas O₂ pada keadaan STP adalah …",["11,2 L","22,4 L","33,6 L","44,8 L"],3,"V = n × 22,4 = 2 × 22,4 = 44,8 L."],
+["Senyawa hidrokarbon paling sederhana adalah …",["Etana","Metana","Etena","Etuna"],1,"Metana (CH₄) hanya punya 1 atom karbon."],
+["Hidrokarbon tak jenuh adalah hidrokarbon yang memiliki …",["Hanya ikatan tunggal","Ikatan rangkap dua atau tiga","Cincin benzena saja","Atom oksigen"],1,"Tak jenuh = ada ikatan rangkap dua (alkena) atau rangkap tiga (alkuna)."],
+["Hidrokarbon dengan ikatan tunggal antaratom karbon disebut …",["Alkena","Alkuna","Alkana","Aromatik"],2,"Alkana adalah hidrokarbon jenuh (CₙH₂ₙ₊₂)."],
+["Jenis ikatan antaratom karbon pada propana (C₃H₈) adalah …",["Rangkap dua","Rangkap tiga","Ikatan ion","Ikatan tunggal"],3,"Propana termasuk alkana, jadi semua ikatan C–C tunggal."],
+["Ikatan rangkap dua pada etilena (C₂H₄) terdapat antara …",["C dan H","C dan C","H dan H","Dua molekul"],1,"Etilena (etena) punya ikatan C=C."],
+["Hidrokarbon yang digunakan sebagai bahan bakar kendaraan adalah …",["Oktana","Glukosa","Natrium klorida","Etanol murni"],0,"Oktana (C₈H₁₈) adalah komponen utama bensin."],
+["Benzena (C₆H₆) tergolong hidrokarbon …",["Alifatik jenuh","Alisiklik","Aromatik","Alkuna"],2,"Benzena memiliki cincin dengan ikatan terdelokalisasi, golongan aromatik."],
+["Pada proses eksoterm, perubahan entalpi (ΔH) bernilai …",["Positif","Negatif","Nol","Tidak tentu"],1,"Eksoterm melepas kalor sehingga ΔH < 0."],
+["Suhu lingkungan naik karena kalor berpindah dari sistem ke lingkungan. Reaksinya …",["Endoterm","Eksoterm","Netral","Reversibel"],1,"Kalor keluar dari sistem dan lingkungan menghangat: eksoterm."],
+["Berikut yang termasuk proses endoterm adalah …",["Pembakaran kayu","Pembekuan air","Es mencair","Respirasi sel"],2,"Es mencair menyerap kalor dari lingkungan."],
+["CH₄ + 2O₂ → CO₂ + 2H₂O, ΔH = −802 kJ. Kalor pembakaran 11,2 L CH₄ (STP) adalah …",["200,5 kJ","401 kJ","802 kJ","1.604 kJ"],1,"11,2 L = 0,5 mol → 0,5 × 802 = 401 kJ."],
+["2H₂O → 2H₂ + O₂, ΔH = +572 kJ. Kalor untuk menguraikan 4 mol H₂O adalah …",["286 kJ","572 kJ","1.144 kJ","2.288 kJ"],2,"4 mol = 2 × persamaan → 2 × 572 = 1.144 kJ."],
+["50 g larutan (c = 4,2 J/g°C) naik suhunya 10°C. Kalor yang diserap larutan adalah …",["210 J","2.100 J","4.200 J","21.000 J"],1,"q = m·c·ΔT = 50 × 4,2 × 10 = 2.100 J."],
+["2H₂ + O₂ → 2H₂O, ΔH = −572 kJ. Jika 2 mol H₂ direaksikan dengan 2 mol O₂, kalor yang dilepas …",["286 kJ","572 kJ","1.144 kJ","143 kJ"],1,"H₂ pereaksi pembatas (2 mol) → 572 kJ."],
+["Pembakaran C (ΔH = −394 kJ/mol) harus menghasilkan 197 kJ. Massa C yang dibakar (Ar C = 12) adalah …",["3 gram","6 gram","12 gram","24 gram"],1,"n = 197 ÷ 394 = 0,5 mol → 0,5 × 12 = 6 gram."],
+["2NH₃ → N₂ + 3H₂, ΔH = +92 kJ. Kalor untuk menguraikan 8,5 g NH₃ (Mr = 17) adalah …",["11,5 kJ","23 kJ","46 kJ","92 kJ"],1,"8,5 g = 0,5 mol; 2 mol = 92 kJ → 0,5 mol = 23 kJ."],
+["Kalor yang dibebaskan saat membakar 24 g karbon (ΔHc = −394 kJ/mol, Ar C = 12) adalah …",["394 kJ","591 kJ","788 kJ","1.182 kJ"],2,"24 g = 2 mol → 2 × 394 = 788 kJ."],
+["Laju reaksi menyatakan …",["Perubahan warna zat","Perubahan konsentrasi pereaksi/produk per satuan waktu","Jumlah energi reaksi","Banyaknya zat sisa"],1,"Laju = Δ konsentrasi ÷ Δ waktu."],
+["Berikut yang BUKAN faktor yang memengaruhi laju reaksi adalah …",["Konsentrasi","Suhu","Luas permukaan","Warna wadah"],3,"Warna wadah tidak berpengaruh pada laju reaksi."],
+["Katalis mempercepat reaksi dengan cara …",["Menaikkan suhu","Menurunkan energi aktivasi","Menambah jumlah pereaksi","Menaikkan tekanan"],1,"Katalis membuka jalur dengan energi aktivasi lebih rendah."],
+["Data: (1) [A]=0,1; [B]=0,1; v=2  (2) [A]=0,2; [B]=0,1; v=8  (3) [A]=0,1; [B]=0,2; v=4. Orde reaksi terhadap A adalah …",["0","1","2","3"],2,"[A] ×2 membuat v ×4 → 2ˣ = 4 → x = 2."],
+["Dari data soal sebelumnya, orde reaksi total adalah …",["1","2","3","4"],2,"Orde B = 1 (v ×2 saat [B] ×2). Total = 2 + 1 = 3."],
+["v = k[A][B], k = 0,5 M⁻¹s⁻¹, [A] = 0,2 M, [B] = 0,1 M. Laju reaksinya …",["0,01 M/s","0,05 M/s","0,1 M/s","0,5 M/s"],0,"v = 0,5 × 0,2 × 0,1 = 0,01 M/s."],
+["[A] turun dari 0,8 M menjadi 0,4 M dalam 20 detik. Laju rata-rata berkurangnya A adalah …",["0,01 M/s","0,02 M/s","0,04 M/s","0,2 M/s"],1,"v = 0,4 ÷ 20 = 0,02 M/s."],
+["v = k[A]², k = 2 M⁻¹s⁻¹, v = 0,08 M/s. Konsentrasi A adalah …",["0,02 M","0,04 M","0,2 M","0,4 M"],2,"[A]² = 0,08 ÷ 2 = 0,04 → [A] = 0,2 M."],
+["Syarat terjadinya tumbukan efektif adalah …",["Energi cukup dan orientasi tepat","Hanya suhu tinggi","Hanya konsentrasi besar","Selalu terjadi saat bertumbukan"],0,"Tumbukan efektif butuh energi ≥ Ea dan arah/orientasi yang tepat."]
+];
+const ES=[
+["Hitung volume 0,5 mol gas amonia (NH₃) pada keadaan STP!","V = n × 22,4 L/mol\nV = 0,5 × 22,4 = 11,2 L"],
+["Tuliskan rumus struktur dari 2-metilbutana!","Rantai utama 4 karbon (butana), cabang metil di C nomor 2:\nCH₃–CH(CH₃)–CH₂–CH₃  (C₅H₁₂)"],
+["Jelaskan pengertian reaksi eksoterm dan endoterm, serta arah perpindahan kalornya!","Eksoterm: reaksi yang melepaskan kalor, kalor mengalir dari sistem ke lingkungan, ΔH negatif, suhu lingkungan naik.\nEndoterm: reaksi yang menyerap kalor, kalor mengalir dari lingkungan ke sistem, ΔH positif, suhu lingkungan turun."],
+["CH₄ + 2O₂ → CO₂ + 2H₂O, ΔH = −802 kJ. Jelaskan maknanya, lalu hitung kalor yang dihasilkan dari pembakaran 8 g CH₄ (Mr = 16)!","Makna: pembakaran 1 mol CH₄ dengan 2 mol O₂ menghasilkan 1 mol CO₂ dan 2 mol H₂O serta melepaskan 802 kJ.\nn = 8 ÷ 16 = 0,5 mol\nKalor = 0,5 × 802 = 401 kJ"],
+["Data: (1) [A]=0,1; [B]=0,1; v=2  (2) [A]=0,2; [B]=0,1; v=8  (3) [A]=0,1; [B]=0,2; v=4. Tentukan orde terhadap A dan B, lalu hitung konstanta laju k!","Orde A: [A] ×2 → v ×4, jadi orde A = 2.\nOrde B: [B] ×2 → v ×2, jadi orde B = 1.\nPersamaan laju: v = k[A]²[B]\nk = 2 ÷ (0,1² × 0,1) = 2 ÷ 0,001 = 2.000 M⁻²s⁻¹"]
+];
+const TIO=`<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#0a84ff"/></linearGradient></defs><line x1="50" y1="8" x2="50" y2="20" stroke="#0a84ff" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="8" r="5" fill="#ffd36e"/><rect x="12" y="20" width="76" height="66" rx="26" fill="url(#g)"/><rect x="22" y="30" width="56" height="42" rx="18" fill="#fff" fill-opacity=".92"/><ellipse class="eye" cx="38" cy="48" rx="5" ry="7" fill="#14213d"/><ellipse class="eye" cx="62" cy="48" rx="5" ry="7" fill="#14213d"/><path d="M41 60 Q50 68 59 60" stroke="#14213d" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="30" cy="58" r="4" fill="#ff9db8" fill-opacity=".7"/><circle cx="70" cy="58" r="4" fill="#ff9db8" fill-opacity=".7"/></svg>`;
+const V=document.getElementById("view");
+let S={name:"",i:0,score:0,done:false};
+const L=["A","B","C","D"];
+const tio=t=>`<div class="tio">${TIO}<div class="bubble" id="bub">${t}</div></div>`;
+function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
+
+function intro(){
+  V.innerHTML=`<div class="glass card">${tio("Halo! Aku <b>Tio</b>, asisten belajarmu. Yuk latihan soal Kimia kelas XI bareng aku!")}
+  <h1>Siap latihan PSAS?</h1>
+  <p>30 soal pilihan ganda dan 5 soal uraian: konsep mol, hidrokarbon, termokimia, dan laju reaksi.</p>
+  <input id="nm" placeholder="Tulis namamu dulu ya" maxlength="30" autocomplete="name" aria-label="Nama pengerja kuis">
+  <button class="btn" id="go">Mulai kuis</button></div>`;
+  const nm=document.getElementById("nm"),b=document.getElementById("bub");
+  const go=()=>{const v=nm.value.trim();if(!v){b.textContent="Eh, namanya belum diisi nih. Tio mau kenalan dulu ya 😊";nm.focus();return}S={name:v,i:0,score:0,done:false};pg()};
+  document.getElementById("go").onclick=go;nm.onkeydown=e=>{if(e.key==="Enter")go()};
+}
+
+function pg(){
+  const q=PG[S.i],n=PG.length;
+  V.innerHTML=`<div class="glass card"><div class="bar"><i style="width:${S.i/n*100}%"></i></div>
+  <div class="meta"><span>${esc(S.name)}</span><span>Soal ${S.i+1} dari ${n}</span></div>
+  ${tio(S.i===0?"Semangat, "+esc(S.name)+"! Pilih jawaban yang menurutmu paling tepat.":"Lanjut ya, "+esc(S.name)+"! Kamu pasti bisa.")}
+  <h2>${q[0]}</h2><div id="ops"></div><div id="nx"></div></div>`;
+  const ops=document.getElementById("ops");
+  q[1].forEach((t,k)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=`<b>${L[k]}</b><span>${t}</span>`;b.onclick=()=>pick(k);ops.appendChild(b)});
+}
+function pick(k){
+  const q=PG[S.i],bs=[...document.querySelectorAll(".opt")],bub=document.getElementById("bub");
+  bs.forEach((b,j)=>{b.disabled=true;b.style.pointerEvents="none";if(j===q[2])b.classList.add("ok");else if(j===k)b.classList.add("no")});
+  if(k===q[2]){S.score++;bub.innerHTML="<b>Benar!</b> Keren, "+esc(S.name)+" 🎉 "+q[3]}
+  else bub.innerHTML="<b>Belum tepat, tidak apa-apa.</b> Jawaban yang benar "+L[q[2]]+". "+q[3];
+  const last=S.i===PG.length-1;
+  document.getElementById("nx").innerHTML=`<button class="btn" id="nb">${last?"Lanjut ke soal uraian":"Soal berikutnya"}</button>`;
+  document.getElementById("nb").onclick=()=>{if(last){S.i=0;es()}else{S.i++;pg()}};
+}
+
+function es(){
+  const q=ES[S.i],n=ES.length;
+  V.innerHTML=`<div class="glass card"><div class="bar"><i style="width:${S.i/n*100}%"></i></div>
+  <div class="meta"><span>${esc(S.name)}</span><span>Uraian ${S.i+1} dari ${n}</span></div>
+  ${tio(S.i===0?"Sekarang soal uraian. Tulis jawabanmu dengan langkah lengkap, lalu cocokkan dengan jawaban contoh dariku.":"Satu lagi, "+esc(S.name)+". Tulis dulu jawabanmu ya.")}
+  <span class="chip">Uraian</span><h2>${q[0]}</h2>
+  <textarea id="ta" placeholder="Tulis jawabanmu di sini" aria-label="Jawaban uraian"></textarea>
+  <button class="btn ghost" id="ck">Cek dengan Tio</button><div id="nx"></div></div>`;
+  document.getElementById("ck").onclick=()=>{
+    document.getElementById("ck").remove();
+    document.getElementById("bub").textContent="Ini jawaban contoh dari Tio. Bandingkan dengan jawabanmu dan perbaiki bagian yang berbeda ya.";
+    const a=document.createElement("div");a.className="ans";a.textContent=q[1];document.getElementById("nx").before(a);
+    const last=S.i===n-1;
+    document.getElementById("nx").innerHTML=`<button class="btn" id="nb">${last?"Lihat hasil":"Uraian berikutnya"}</button>`;
+    document.getElementById("nb").onclick=()=>{if(last)res();else{S.i++;es()}};
+  };
+}
+
+function res(){
+  const p=Math.round(S.score/PG.length*100);
+  const m=p>=85?"Luar biasa! Pemahamanmu sudah sangat kuat.":p>=70?"Bagus sekali! Sedikit lagi sempurna.":p>=50?"Sudah lumayan! Coba ulangi materi yang masih keliru.":"Jangan menyerah ya. Belajar pelan-pelan, nanti pasti naik!";
+  V.innerHTML=`<div class="glass card center">${tio("Selamat, "+esc(S.name)+"! Kamu sudah menyelesaikan semua soal. "+m)}
+  <p>Nilai pilihan ganda untuk ${esc(S.name)}</p><div class="score">${p}</div>
+  <p>${S.score} benar dari ${PG.length} soal. Soal uraian dinilai dari kecocokan jawabanmu dengan jawaban contoh.</p>
+  <button class="btn" id="re">Ulangi kuis</button><button class="btn ghost" id="hm">Ganti nama</button></div>`;
+  document.getElementById("re").onclick=()=>{S.i=0;S.score=0;pg()};
+  document.getElementById("hm").onclick=intro;
+}
+intro();
+</script>
+</body>
+</html>
